@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Web Sederhana</title>
+    <!-- Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Konfigurasi Tailwind kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        dark: '#1f2937',
+                        light: '#f9fafb'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi kustom */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        /* Transisi halus */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- Header/Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-md fade-in">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-code text-2xl text-primary"></i>
+                    <h1 class="text-2xl font-bold text-dark">Web<span class="text-primary">App</span></h1>
+                </div>
+                
+                <div class="flex space-x-1">
+                    <button onclick="showSection('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg bg-primary text-white transition-all">
+                        <i class="fas fa-home mr-2"></i>Beranda
+                    </button>
+                    <button onclick="showSection('counter')" id="nav-counter" class="nav-btn px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">
+                        <i class="fas fa-calculator mr-2"></i>Counter
+                    </button>
+                    <button onclick="showSection('tasks')" id="nav-tasks" class="nav-btn px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">
+                        <i class="fas fa-tasks mr-2"></i>Tasks
+                    </button>
+                    <button onclick="showSection('gallery')" id="nav-gallery" class="nav-btn px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">
+                        <i class="fas fa-images mr-2"></i>Galeri
+                    </button>
+                    <button onclick="showSection('form')" id="nav-form" class="nav-btn px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">
+                        <i class="fas fa-edit mr-2"></i>Form
+                    </button>
+                </div>
+                
+                <div class="mt-4 md:mt-0">
+                    <button onclick="toggleDarkMode()" class="px-4 py-2 rounded-lg bg-gray-800 text-white hover:bg-gray-700 transition-all">
+                        <i id="theme-icon" class="fas fa-moon mr-2"></i>
+                        <span id="theme-text">Mode Gelap</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Section Beranda (Default) -->
+        <section id="home-section" class="section-content">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-dark mb-4 slide-in">Selamat Datang di WebApp</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Aplikasi web sederhana dengan JavaScript dan Tailwind CSS yang sudah terintegrasi. Jelajahi berbagai fitur interaktif di bawah ini.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                    <div class="text-center mb-4">
+                        <div class="inline-block p-4 bg-blue-100 rounded-full">
+                            <i class="fas fa-code text-3xl text-primary"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3 text-center">JavaScript Interaktif</h3>
+                    <p class="text-gray-600">Memanfaatkan JavaScript untuk membuat elemen interaktif seperti counter, task manager, dan form validasi.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                    <div class="text-center mb-4">
+                        <div class="inline-block p-4 bg-green-100 rounded-full">
+                            <i class="fas fa-palette text-3xl text-secondary"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3 text-center">Tailwind CSS</h3>
+                    <p class="text-gray-600">Menggunakan framework Tailwind CSS untuk styling yang responsif dan modern tanpa menulis CSS manual.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all">
+                    <div class="text-center mb-4">
+                        <div class="inline-block p-4 bg-purple-100 rounded-full">
+                            <i class="fas fa-mobile-alt text-3xl text-purple-600"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3 text-center">Responsif</h3>
+                    <p class="text-gray-600">Desain yang sepenuhnya responsif, dapat diakses dari desktop, tablet, maupun ponsel.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-primary to-secondary p-8 rounded-2xl text-white">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-6 md:mb-0 md:mr-8">
+                        <h3 class="text-2xl font-bold mb-3">Coba Fitur Lainnya!</h3>
+                        <p>Klik menu di navbar untuk menjelajahi semua fitur yang tersedia dalam aplikasi ini.</p>
+                    </div>
+                    <button onclick="showSection('counter')" class="bg-white text-primary font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition-all transform hover:scale-105">
+                        <i class="fas fa-arrow-right mr-2"></i>Mulai Jelajahi
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Counter -->
+        <section id="counter-section" class="section-content hidden">
+            <h2 class="text-3xl font-bold text-dark mb-8 text-center slide-in">Counter Interaktif</h2>
+            
+            <div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <div class="text-center mb-8">
+                    <h3 class="text-5xl font-bold text-primary mb-2" id="counter-value">0</h3>
+                    <p class="text-gray-600">Nilai Counter</p>
+                </div>
+                
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button onclick="changeCounter(-10)" class="bg-red-500 text-white p-3 rounded-full hover:bg-red-600 transition-all transform hover:scale-110">
+                        <i class="fas fa-minus text-xl"></i>
+                    </button>
+                    <button onclick="changeCounter(-1)" class="bg-red-400 text-white p-3 rounded-full hover:bg-red-500 transition-all transform hover:scale-110">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button onclick="resetCounter()" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-all">
+                        Reset
+                    </button>
+                    <button onclick="changeCounter(1)" class="bg-green-400 text-white p-3 rounded-full hover:bg-green-500 transition-all transform hover:scale-110">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button onclick="changeCounter(10)" class="bg-green-500 text-white p-3 rounded-full hover:bg-green-600 transition-all transform hover:scale-110">
+                        <i class="fas fa-plus text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-600 mb-4">Atau gunakan input untuk nilai spesifik:</p>
+                    <div class="flex">
+                        <input type="number" id="custom-counter" placeholder="Masukkan angka" class="flex-grow px-4 py-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <button onclick="setCustomCounter()" class="bg-primary text-white px-6 py-3 rounded-r-lg hover:bg-blue-600 transition-all">
+                            Set Nilai
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h4 class="font-bold text-dark mb-3">Riwayat Perubahan:</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg max-h-40 overflow-y-auto" id="counter-history">
+                        <!-- Riwayat akan ditampilkan di sini -->
+                        <p class="text-gray-500 text-center">Belum ada riwayat perubahan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Task Manager -->
+        <section id="tasks-section" class="section-content hidden">
+            <h2 class="text-3xl font-bold text-dark mb-8 text-center slide-in">Task Manager</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
+                    <h3 class="text-xl font-bold text-dark mb-6">Tambah Task Baru</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Judul Task</label>
+                        <input type="text" id="task-title" placeholder="Contoh: Belajar JavaScript" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Kategori</label>
+                        <select id="task-category" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="work">Pekerjaan</option>
+                            <option value="personal">Pribadi</option>
+                            <option value="shopping">Belanja</option>
+                            <option value="study">Belajar</option>
+                            <option value="other">Lainnya</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="addTask()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-600 transition-all font-bold">
+                        <i class="fas fa-plus mr-2"></i>Tambah Task
+                    </button>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100">
+                    <h3 class="text-xl font-bold text-dark mb-6">Daftar Task</h3>
+                    
+                    <div class="mb-4 flex justify-between">
+                        <p class="text-gray-700">Total Task: <span id="total-tasks" class="font-bold">0</span></p>
+                        <p class="text-gray-700">Selesai: <span id="completed-tasks" class="font-bold text-green-600">0</span></p>
+                    </div>
+                    
+                    <div id="tasks-container" class="space-y-4 max-h-96 overflow-y-auto p-2">
+                        <!-- Task akan ditampilkan di sini -->
+                        <p class="text-gray-500 text-center py-8">Belum ada task. Tambahkan task pertama Anda!</p>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <button onclick="clearCompletedTasks()" class="w-full bg-gray-200 text-gray-800 py-3 rounded-lg hover:bg-gray-300 transition-all">
+                            <i class="fas fa-trash-alt mr-2"></i>Hapus Task Selesai
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Galeri -->
+        <section id="gallery-section" class="section-content hidden">
+            <h2 class="text-3xl font-bold text-dark mb-8 text-center slide-in">Galeri Gambar</h2>
+            
+            <div class="mb-8 text-center">
+                <p class="text-gray-600 mb-4">Klik pada gambar untuk memperbesar. Gunakan tombol filter untuk menyortir.</p>
+                <div class="flex flex-wrap justify-center gap-2 mb-6">
+                    <button onclick="filterGallery('all')" class="filter-btn bg-primary text-white px-4 py-2 rounded-lg">Semua</button>
+                    <button onclick="filterGallery('nature')" class="filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">Alam</button>
+                    <button onclick="filterGallery('tech')" class="filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">Teknologi</button>
+                    <button onclick="filterGallery('city')" class="filter-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300">Kota</button>
+                </div>
+            </div>
+            
+            <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Gambar akan ditampilkan di sini -->
+            </div>
+            
+            <!-- Modal untuk gambar besar -->
+            <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-50 flex items-center justify-center p-4">
+                <div class="relative max-w-4xl w-full">
+                    <button onclick="closeModal()" class="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <img id="modal-image" src="" alt="" class="w-full h-auto rounded-lg">
+                    <div id="modal-caption" class="text-white text-center mt-4 text-lg"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Form -->
+        <section id="form-section" class="section-content hidden">
+            <h2 class="text-3xl font-bold text-dark mb-8 text-center slide-in">Form Kontak dengan Validasi</h2>
+            
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <form id="contact-form" onsubmit="return validateForm()">
+                    <div class="mb-6">
+                        <label for="name" class="block text-gray-700 mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all">
+                        <div id="name-error" class="text-red-500 text-sm mt-1 hidden">Nama harus diisi (minimal 3 karakter)</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="email" class="block text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all">
+                        <div id="email-error" class="text-red-500 text-sm mt-1 hidden">Email harus valid (contoh: nama@domain.com)</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="phone" class="block text-gray-700 mb-2">Nomor Telepon</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all">
+                        <div id="phone-error" class="text-red-500 text-sm mt-1 hidden">Format telepon tidak valid</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="subject" class="block text-gray-700 mb-2">Subjek <span class="text-red-500">*</span></label>
+                        <select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Pilih subjek</option>
+                            <option value="general">Pertanyaan Umum</option>
+                            <option value="support">Bantuan Teknis</option>
+                            <option value="feedback">Masukan/Saran</option>
+                            <option value="business">Kerja Sama Bisnis</option>
+                        </select>
+                        <div id="subject-error" class="text-red-500 text-sm mt-1 hidden">Subjek harus dipilih</div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-700 mb-2">Pesan <span class="text-red-500">*</span></label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all"></textarea>
+                        <div class="flex justify-between mt-1">
+                            <div id="message-error" class="text-red-500 text-sm hidden">Pesan harus diisi (minimal 10 karakter)</div>
+                            <div id="message-count" class="text-gray-500 text-sm">0/500 karakter</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="newsletter" class="mr-2 h-5 w-5 text-primary rounded">
+                            <span class="text-gray-700">Berlangganan newsletter</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="submit" class="bg-primary text-white py-3 px-8 rounded-lg hover:bg-blue-600 transition-all font-bold flex-1">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                        </button>
+                        <button type="button" onclick="resetForm()" class="bg-gray-200 text-gray-800 py-3 px-8 rounded-lg hover:bg-gray-300 transition-all flex-1">
+                            <i class="fas fa-redo mr-2"></i>Reset Form
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="form-result" class="mt-8 p-4 rounded-lg hidden">
+                    <!-- Hasil form akan ditampilkan di sini -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-code text-2xl text-primary"></i>
+                        <h3 class="text-2xl font-bold">Web<span class="text-primary">App</span></h3>
+                    </div>
+                    <p class="text-gray-400">Contoh website sederhana dengan JavaScript dan Tailwind CSS</p>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-400 mb-2">Dibuat dengan <i class="fas fa-heart text-red-500 mx-1"></i> untuk pembelajaran</p>
+                    <p class="text-gray-400">© <span id="current-year">2024</span> WebApp. Semua hak dilindungi.</p>
+                </div>
+                
+                <div class="mt-6 md:mt-0">
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition-all">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition-all">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white text-xl transition-all">
+                            <i class="fab fa-codepen"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Data aplikasi
+        let appData = {
+            counter: 0,
+            counterHistory: [],
+            tasks: [],
+            darkMode: false,
+            currentSection: 'home',
+            galleryImages: [
+                { id: 1, src: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', category: 'nature', caption: 'Pemandangan alam yang indah' },
+                { id: 2, src: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', category: 'city', caption: 'Kota metropolitan di malam hari' },
+                { id: 3, src: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', category: 'tech', caption: 'Teknologi modern dan coding' },
+                { id: 4, src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', category: 'nature', caption: 'Pegunungan bersalju' },
+                { id: 5, src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', category: 'city', caption: 'Jalanan kota yang sibuk' },
+                { id: 6, src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', category: 'tech', caption: 'Workspace teknologi' }
+            ]
+        };
+        
+        // Inisialisasi aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tahun saat ini di footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Inisialisasi galeri
+            initGallery();
+            
+            // Inisialisasi event listener untuk form
+            initFormListeners();
+            
+            // Set section aktif
+            showSection('home');
+            
+            // Load tasks dari localStorage jika ada
+            loadTasksFromStorage();
+            
+            // Update counter history
+            updateCounterHistory();
+        });
+        
+        // Fungsi untuk berpindah section
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Reset semua tombol navbar
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('hover:bg-gray-100');
+            });
+            
+            // Tampilkan section yang dipilih
+            document.getElementById(sectionId + '-section').classList.remove('hidden');
+            
+            // Aktifkan tombol navbar yang sesuai
+            document.getElementById('nav-' + sectionId).classList.add('bg-primary', 'text-white');
+            document.getElementById('nav-' + sectionId).classList.remove('hover:bg-gray-100');
+            
+            // Simpan section aktif
+            appData.currentSection = sectionId;
+            
+            // Tambahkan efek animasi
+            const activeSection = document.getElementById(sectionId + '-section');
+            activeSection.classList.add('slide-in');
+            setTimeout(() => {
+                activeSection.classList.remove('slide-in');
+            }, 500);
+        }
+        
+        // Fungsi untuk toggle dark mode
+        function toggleDarkMode() {
+            appData.darkMode = !appData.darkMode;
+            
+            if (appData.darkMode) {
+                document.body.classList.add('bg-gray-900', 'text-white');
+                document.body.classList.remove('bg-gray-50', 'text-gray-800');
+                
+                // Update semua card
+                document.querySelectorAll('.bg-white').forEach(card => {
+                    card.classList.add('bg-gray-800', 'text-gray-100');
+                    card.classList.remove('bg-white');
+                });
+                
+                // Update border
+                document.querySelectorAll('.border-gray-100').forEach(border => {
+                    border.classList.add('border-gray-700');
+                    border.classList.remove('border-gray-100');
+                });
+                
+                // Update tombol theme
+                document.getElementById('theme-icon').classList.remove('fa-moon');
+                document.getElementById('theme-icon').classList.add('fa-sun');
+                document.getElementById('theme-text').textContent = 'Mode Terang';
+            } else {
+                document.body.classList.remove('bg-gray-900', 'text-white');
+                document.body.classList.add('bg-gray-50', 'text-gray-800');
+                
+                // Update semua card
+                document.querySelectorAll('.bg-gray-800').forEach(card => {
+                    card.classList.remove('bg-gray-800', 'text-gray-100');
+                    card.classList.add('bg-white');
+                });
+                
+                // Update border
+                document.querySelectorAll('.border-gray-700').forEach(border => {
+                    border.classList.remove('border-gray-700');
+                    border.classList.add('border-gray-100');
+                });
+                
+                // Update tombol theme
+                document.getElementById('theme-icon').classList.remove('fa-sun');
+                document.getElementById('theme-icon').classList.add('fa-moon');
+                document.getElementById('theme-text').textContent = 'Mode Gelap';
+            }
+        }
+        
+        // === FUNGSI COUNTER ===
+        function changeCounter(value) {
+            appData.counter += value;
+            updateCounterDisplay();
+            
+            // Tambahkan ke riwayat
+            const historyItem = {
+                time: new Date().toLocaleTimeString(),
+                change: value > 0 ? `+${value}` : value,
+                newValue: appData.counter
+            };
+            
+            appData.counterHistory.unshift(historyItem);
+            
+            // Batasi riwayat hanya 5 item terakhir
+            if (appData.counterHistory.length > 5) {
+                appData.counterHistory.pop();
+            }
+            
+            updateCounterHistory();
+        }
+        
+        function resetCounter() {
+            appData.counter = 0;
+            updateCounterDisplay();
+            
+            // Tambahkan ke riwayat
+            const historyItem = {
+                time: new Date().toLocaleTimeString(),
+                change: 'Reset',
+                newValue: appData.counter
+            };
+            
+            appData.counterHistory.unshift(historyItem);
+            
+            // Batasi riwayat hanya 5 item terakhir
+            if (appData.counterHistory.length > 5) {
+                appData.counterHistory.pop();
+            }
+            
+            updateCounterHistory();
+        }
+        
+        function setCustomCounter() {
+            const input = document.getElementById('custom-counter');
+            const value = parseInt(input.value);
+            
+            if (!isNaN(value)) {
+                const oldValue = appData.counter;
+                appData.counter = value;
+                updateCounterDisplay();
+                
+                // Tambahkan ke riwayat
+                const change = value - oldValue;
+                const historyItem = {
+                    time: new Date().toLocaleTimeString(),
+                    change: change > 0 ? `+${change} (custom)` : `${change} (custom)`,
+                    newValue: appData.counter
+                };
+                
+                appData.counterHistory.unshift(historyItem);
+                
+                // Batasi riwayat hanya 5 item terakhir
+                if (appData.counterHistory.length > 5) {
+                    appData.counterHistory.pop();
+                }
+                
+                updateCounterHistory();
+                input.value = '';
+            }
+        }
+        
+        function updateCounterDisplay() {
+            document.getElementById('counter-value').textContent = appData.counter;
+            
+            // Ubah warna berdasarkan nilai
+            const counterElement = document.getElementById('counter-value');
+            counterElement.classList.remove('text-primary', 'text-green-600', 'text-red-600');
+            
+            if (appData.counter > 0) {
+                counterElement.classList.add('text-green-600');
+            } else if (appData.counter < 0) {
+                counterElement.classList.add('text-red-600');
+            } else {
+                counterElement.classList.add('text-primary');
+            }
+        }
+        
+        function updateCounterHistory() {
+            const historyContainer = document.getElementById('counter-history');
+            
+            if (appData.counterHistory.length === 0) {
+                historyContainer.innerHTML = '<p class="text-gray-500 text-center">Belum ada riwayat perubahan</p>';
+                return;
+            }
+            
+            let historyHTML = '';
+            appData.counterHistory.forEach(item => {
+                const changeColor = item.change.includes('+') ? 'text-green-600' : 
+                                   item.change.includes('-') ? 'text-red-600' : 'text-gray-600';
+                
+                historyHTML += `
+                    <div class="flex justify-between items-center py-2 border-b border-gray-200 last:border-0">
+                        <span class="text-gray-700">${item.time}</span>
+                        <span class="${changeColor} font-bold">${item.change}</span>
+                        <span class="text-gray-700">${item.newValue}</span>
+                    </div>
+                `;
+            });
+            
+            historyContainer.innerHTML = historyHTML;
+        }
+        
+        // === FUNGSI TASK MANAGER ===
+        function addTask() {
+            const titleInput = document.getElementById('task-title');
+            const categorySelect = document.getElementById('task-category');
+            
+            const title = titleInput.value.trim();
+            const category = categorySelect.value;
+            
+            if (title === '') {
+                alert('Judul task tidak boleh kosong!');
+                return;
+            }
+            
+            const task = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                completed: false,
+                createdAt: new Date().toLocaleString()
+            };
+            
+            appData.tasks.push(task);
+            saveTasksToStorage();
+            renderTasks();
+            
+            // Reset form
+            titleInput.value = '';
+            categorySelect.value = 'work';
+            
+            // Fokus kembali ke input
+            titleInput.focus();
+        }
+        
+        function toggleTaskStatus(taskId) {
+            const taskIndex = appData.tasks.findIndex(task => task.id === taskId);
+            if (taskIndex !== -1) {
+                appData.tasks[taskIndex].completed = !appData.tasks[taskIndex].completed;
+                saveTasksToStorage();
+                renderTasks();
+            }
+        }
+        
+        function deleteTask(taskId) {
+            appData.tasks = appData.tasks.filter(task => task.id !== taskId);
+            saveTasksToStorage();
+            renderTasks();
+        }
+        
+        function clearCompletedTasks() {
+            appData.tasks = appData.tasks.filter(task => !task.completed);
+            saveTasksToStorage();
+            renderTasks();
+        }
+        
+        function renderTasks() {
+            const tasksContainer = document.getElementById('tasks-container');
+            const totalTasks = document.getElementById('total-tasks');
+            const completedTasks = document.getElementById('completed-tasks');
+            
+            if (appData.tasks.length === 0) {
+                tasksContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Belum ada task. Tambahkan task pertama Anda!</p>';
+                totalTasks.textContent = '0';
+                completedTasks.textContent = '0';
+                return;
+            }
+            
+            let tasksHTML = '';
+            let completedCount = 0;
+            
+            appData.tasks.forEach(task => {
+                if (task.completed) completedCount++;
+                
+                const categoryColors = {
+                    work: 'bg-blue-100 text-blue-800',
+                    personal: 'bg-purple-100 text-purple-800',
+                    shopping: 'bg-yellow-100 text-yellow-800',
+                    study: 'bg-green-100 text-green-800',
+                    other: 'bg-gray-100 text-gray-800'
+                };
+                
+                tasksHTML += `
+                    <div class="task-item p-4 border border-gray-200 rounded-lg ${task.completed ? 'bg-gray-50 opacity-80' : 'bg-white'}">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center">
+                                <input type="checkbox" ${task.completed ? 'checked' : ''} 
+                                    onchange="toggleTaskStatus(${task.id})" 
+                                    class="mr-3 h-5 w-5 text-primary rounded">
+                                <div>
+                                    <h4 class="font-bold ${task.completed ? 'line-through text-gray-500' : 'text-gray-800'}">${task.title}</h4>
+                                    <div class="flex items-center mt-1">
+                                        <span class="text-xs px-2 py-1 rounded-full ${categoryColors[task.category]}">${task.category}</span>
+                                        <span class="text-xs text-gray-500 ml-2">${task.createdAt}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="deleteTask(${task.id})" class="text-red-500 hover:text-red-700">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            tasksContainer.innerHTML = tasksHTML;
+            totalTasks.textContent = appData.tasks.length;
+            completedTasks.textContent = completedCount;
+        }
+        
+        function saveTasksToStorage() {
+            localStorage.setItem('webapp-tasks', JSON.stringify(appData.tasks));
+        }
+        
+        function loadTasksFromStorage() {
+            const savedTasks = localStorage.getItem('webapp-tasks');
+            if (savedTasks) {
+                appData.tasks = JSON.parse(savedTasks);
+                renderTasks();
+            }
+        }
+        
+        // === FUNGSI GALERI ===
+        function initGallery() {
+            const galleryContainer = document.getElementById('gallery-container');
+            let galleryHTML = '';
+            
+            appData.galleryImages.forEach(image => {
+                galleryHTML += `
+                    <div class="gallery-item ${image.category}">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all transform hover:-translate-y-1 cursor-pointer">
+                            <img src="${image.src}" alt="${image.caption}" 
+                                 class="w-full h-56 object-cover"
+                                 onclick="openModal('${image.src}', '${image.caption}')">
+                            <div class="p-4">
+                                <p class="text-gray-800">${image.caption}</p>
+                                <div class="flex justify-between items-center mt-3">
+                                    <span class="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded">${image.category}</span>
+                                    <button onclick="openModal('${image.src}', '${image.caption}')" class="text-primary hover:text-blue-700">
+                                        <i class="fas fa-expand-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            galleryContainer.innerHTML = galleryHTML;
+        }
+        
+        function filterGallery(category) {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            // Update tombol filter aktif
+            filterButtons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category)) {
+                    btn.classList.add('bg-primary', 'text-white');
+                    btn.classList.remove('bg-gray-200', 'text-gray-800', 'hover:bg-gray-300');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-800', 'hover:bg-gray-300');
+                }
+            });
+            
+            // Tampilkan/sembunyikan item berdasarkan kategori
+            galleryItems.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                    // Tambahkan efek animasi
+                    item.style.animation = 'fadeIn 0.5s ease-out';
+                    setTimeout(() => {
+                        item.style.animation = '';
+                    }, 500);
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+        
+        function openModal(src, caption) {
+            document.getElementById('modal-image').src = src;
+            document.getElementById('modal-caption').textContent = caption;
+            document.getElementById('image-modal').classList.remove('hidden');
+            
+            // Prevent body scrolling
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // === FUNGSI FORM ===
+        function initFormListeners() {
+            const messageInput = document.getElementById('message');
+            const messageCount = document.getElementById('message-count');
+            
+            // Update karakter count untuk textarea
+            messageInput.addEventListener('input', function() {
+                const length = this.value.length;
+                messageCount.textContent = `${length}/500 karakter`;
+                
+                if (length > 500) {
+                    messageCount.classList.add('text-red-500');
+                } else {
+                    messageCount.classList.remove('text-red-500');
+                }
+            });
+            
+            // Validasi real-time untuk form
+            document.getElementById('name').addEventListener('blur', validateName);
+            document.getElementById('email').addEventListener('blur', validateEmail);
+            document.getElementById('phone').addEventListener('blur', validatePhone);
+            document.getElementById('subject').addEventListener('change', validateSubject);
+            document.getElementById('message').addEventListener('blur', validateMessage);
+        }
+        
+        function validateName() {
+            const nameInput = document.getElementById('name');
+            const errorElement = document.getElementById('name-error');
+            const name = nameInput.value.trim();
+            
+            if (name.length < 3) {
+                errorElement.classList.remove('hidden');
+                nameInput.classList.add('border-red-500');
+                nameInput.classList.remove('border-gray-300', 'focus:ring-primary');
+                return false;
+            } else {
+                errorElement.classList.add('hidden');
+                nameInput.classList.remove('border-red-500');
+                nameInput.classList.add('border-gray-300', 'focus:ring-primary');
+                return true;
+            }
+        }
+        
+        function validateEmail() {
+            const emailInput = document.getElementById('email');
+            const errorElement = document.getElementById('email-error');
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                errorElement.classList.remove('hidden');
+                emailInput.classList.add('border-red-500');
+                emailInput.classList.remove('border-gray-300', 'focus:ring-primary');
+                return false;
+            } else {
+                errorElement.classList.add('hidden');
+                emailInput.classList.remove('border-red-500');
+                emailInput.classList.add('border-gray-300', 'focus:ring-primary');
+                return true;
+            }
+        }
+        
+        function validatePhone() {
+            const phoneInput = document.getElementById('phone');
+            const errorElement = document.getElementById('phone-error');
+            const phone = phoneInput.value.trim();
+            
+            // Phone tidak wajib, jadi jika kosong langsung valid
+            if (phone === '') {
+                errorElement.classList.add('hidden');
+                phoneInput.classList.remove('border-red-500');
+                phoneInput.classList.add('border-gray-300', 'focus:ring-primary');
+                return true;
+            }
+            
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            
+            if (!phoneRegex.test(phone) || phone.length < 8) {
+                errorElement.classList.remove('hidden');
+                phoneInput.classList.add('border-red-500');
+                phoneInput.classList.remove('border-gray-300', 'focus:ring-primary');
+                return false;
+            } else {
+                errorElement.classList.add('hidden');
+                phoneInput.classList.remove('border-red-500');
+                phoneInput.classList.add('border-gray-300', 'focus:ring-primary');
+                return true;
+            }
+        }
+        
+        function validateSubject() {
+            const subjectInput = document.getElementById('subject');
+            const errorElement = document.getElementById('subject-error');
+            const subject = subjectInput.value;
+            
+            if (subject === '') {
+                errorElement.classList.remove('hidden');
+                subjectInput.classList.add('border-red-500');
+                subjectInput.classList.remove('border-gray-300', 'focus:ring-primary');
+                return false;
+            } else {
+                errorElement.classList.add('hidden');
+                subjectInput.classList.remove('border-red-500');
+                subjectInput.classList.add('border-gray-300', 'focus:ring-primary');
+                return true;
+            }
+        }
+        
+        function validateMessage() {
+            const messageInput = document.getElementById('message');
+            const errorElement = document.getElementById('message-error');
+            const message = messageInput.value.trim();
+            
+            if (message.length < 10) {
+                errorElement.classList.remove('hidden');
+                messageInput.classList.add('border-red-500');
+                messageInput.classList.remove('border-gray-300', 'focus:ring-primary');
+                return false;
+            } else {
+                errorElement.classList.add('hidden');
+                messageInput.classList.remove('border-red-500');
+                messageInput.classList.add('border-gray-300', 'focus:ring-primary');
+                return true;
+            }
+        }
+        
+        function validateForm() {
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isPhoneValid = validatePhone();
+            const isSubjectValid = validateSubject();
+            const isMessageValid = validateMessage();
+            
+            if (isNameValid && isEmailValid && isPhoneValid && isSubjectValid && isMessageValid) {
+                submitForm();
+                return false; // Mencegah form submit default
+            }
+            
+            return false;
+        }
+        
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const newsletter = document.getElementById('newsletter').checked;
+            
+            // Tampilkan hasil
+            const formResult = document.getElementById('form-result');
+            
+            let resultHTML = `
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                    <div class="flex">
+                        <div class="py-1">
+                            <i class="fas fa-check-circle text-xl mr-3"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold">Form berhasil dikirim!</p>
+                            <p class="text-sm mt-1">Terima kasih <strong>${name}</strong>, pesan Anda telah diterima.</p>
+                            <div class="mt-3 text-sm bg-green-50 p-3 rounded">
+                                <p><strong>Detail pengiriman:</strong></p>
+                                <p>Email: ${email}</p>
+                                <p>Telepon: ${phone || 'Tidak diisi'}</p>
+                                <p>Subjek: ${subject}</p>
+                                <p>Berlangganan newsletter: ${newsletter ? 'Ya' : 'Tidak'}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            formResult.innerHTML = resultHTML;
+            formResult.classList.remove('hidden');
+            
+            // Scroll ke hasil
+            formResult.scrollIntoView({ behavior: 'smooth' });
+            
+            // Reset form setelah beberapa detik
+            setTimeout(() => {
+                resetForm();
+                // Sembunyikan hasil setelah 10 detik
+                setTimeout(() => {
+                    formResult.classList.add('hidden');
+                }, 10000);
+            }, 3000);
+        }
+        
+        function resetForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('message-count').textContent = '0/500 karakter';
+            
+            // Reset semua error
+            document.querySelectorAll('[id$="-error"]').forEach(error => {
+                error.classList.add('hidden');
+            });
+            
+            // Reset semua border
+            document.querySelectorAll('#contact-form input, #contact-form select, #contact-form textarea').forEach(input => {
+                input.classList.remove('border-red-500');
+                input.classList.add('border-gray-300', 'focus:ring-primary');
+            });
+            
+            // Sembunyikan hasil jika ada
+            document.getElementById('form-result').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
